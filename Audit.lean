@@ -1,5 +1,17 @@
 import ForestCliqueEquality
 
+#print axioms ForestCliqueEquality.graph_original_results
+#print axioms ForestCliqueEquality.graph_inequality_chain
+#print axioms ForestCliqueEquality.graph_inequality_chain_nonnegative
+#print axioms ForestCliqueEquality.graphPartition_eq_coloring_sum
+#print axioms ForestCliqueEquality.degree_le_one_iff_components
+#print axioms ForestCliqueEquality.primalFactor_attains_on_sphere
+#print axioms ForestCliqueEquality.primalFactor_one_eq_maximum
+#print axioms ForestCliqueEquality.primalFactor_eq_dual
+#print axioms ForestCliqueEquality.orthogonal_of_one_positive
+#print axioms ForestCliqueEquality.rank_one_iff_outer
+#print axioms ForestCliqueEquality.Clique.strict_of_not_ones
+#print axioms ForestCliqueEquality.forest_clique_eq_iff
 #print axioms ForestCliqueEquality.gram_eq_iff
 #print axioms ForestCliqueEquality.admissible_geom
 #print axioms ForestCliqueEquality.leaf_objective_ge
@@ -8,3 +20,4 @@ import ForestCliqueEquality
 #print axioms ForestCliqueEquality.single_edge_eq_iff
 #print axioms ForestCliqueEquality.singular_example_images
 #print axioms ForestCliqueEquality.samplePath_partition
+#print axioms ForestCliqueEquality.samplePath_strict_comparison
