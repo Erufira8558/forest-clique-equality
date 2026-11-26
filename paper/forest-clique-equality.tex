@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei]{SimSun}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\qform}{Q}
+\hypersetup{pdftitle={森林上的团极小不等式与等号分类}}
+\title{\bfseries 森林上的团极小不等式与等号分类}
+\author{}
+\date{2026 年 11 月修订稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们给出反铁磁模型在森林上的一个下界。该下界允许不同顶点使用不同颜色权重，各因子只依赖顶点度数和该顶点的权重，并可通过优化二次型得到。我们用一个秩一上界的对偶表示和删叶归纳证明该下界，再用初等方法比较其与团下界。在颜色权重逐项为正时，我们完整刻画森林上团极小不等式的等号。
+\end{abstract}
+
+\section{结果与已有工作}
+
+设 \(G\) 是有限简单图，\(d_v\) 为顶点 \(v\) 的度。令 \(H\) 是对称逐项非负的 \(m\times m\) 实矩阵，且恰有一个正特征值。各顶点的颜色权重为 \(\lambda^v\in\R_{>0}^{m}\)。定义
+\[
+ Z_G(H;\lambda)=\sum_{\sigma:V(G)\to[m]}
+ \prod_{uv\in E(G)}H_{\sigma(u),\sigma(v)}
+ \prod_{v\in V(G)}\lambda^v_{\sigma(v)}.
+\]
+记 \(C_k(H;\ell)\) 为 \(K_k\) 上所有顶点都使用权重 \(\ell\) 的配分函数。对 \(d\ge1\) 设 \(q_d=d/(d-1)\)，约定 \(q_1=\infty\)，令
+\[
+ B_d(H;\ell)=\max_{\substack{y\ge0\\\|y\|_{q_d}=1}}x^THx,
+ \qquad x_i=\ell_i^{1/d}y_i,\qquad A_d(H;\ell)=B_d(H;\ell)^{d/2}.
+\]
+另令 \(A_0(H;\ell)=\sum_i\ell_i\)。
+
+\begin{theorem}\label{thm:forest}
+若 \(F\) 是森林，则
+\begin{equation}\label{eq:chain}
+ Z_F(H;\lambda)\ \ge\ \prod_{v\in V(F)}A_{d_v}(H;\lambda^v)\
+ \ge\ \prod_{v\in V(F)} C_{d_v+1}(H;\lambda^v)^{1/(d_v+1)}.
+\end{equation}
+式 \eqref{eq:chain} 首尾取等，当且仅当 \(\rank H=1\)，或 \(F\) 的每个连通分量都是孤立点或单边且每条边 \(uv\) 满足 \(H\lambda^u=c_{uv}H\lambda^v\)，其中 \(c_{uv}>0\)。
+\end{theorem}
+
+Lee 与 Seo 的定理 1.2 已为任意有限简单图证明式 \eqref{eq:chain} 首尾之间的不等式，并在第 6 节提出等号和稳定性问题 \cite{lee-clique}。在硬核模型中，等号分类已有更早的结果 \cite[定理 1.1]{lee-indep}。此外，当源图是一条含 \(r\ge1\) 条边的路径且顶点权重全为 \(\one\) 时，中间项为
+\(\bigl(\one^TH\one\bigr)\rho(H)^{r-1}\)，这里 \(\rho(H)\) 为谱半径。这个特例已经出现在 \cite[定理 4.1 的证明]{lee-indep} 中。定理 \ref{thm:forest} 的主要内容是一般森林上的二次型下界，以及逐项正权重下的完整取等分类。
+
+\section{二次型与对偶表示}
+
+写 \(Q(x)=x^THx\)。对任意满足 \(Q(x)>0\) 的 \(x\)，设 \(a=Hx/\sqrt{Q(x)}\)。则
+\begin{equation}\label{eq:psd}
+ aa^T-H\succeq0.
+\end{equation}
+事实上，对任意实向量 \(z\)，令 \(r=z-x(x^THz)/Q(x)\)，则 \(x^THr=0\)。若 \(Q(r)>0\)，二次型在 \(x,r\) 张成的二维子空间上正定，与谱假设矛盾。因此 \(Q(r)\le0\)，展开即得 \eqref{eq:psd}。特别地，对非负向量 \(x,z\) 且 \(Q(x),Q(z)>0\)，
+\begin{equation}\label{eq:rcs}
+ x^THz\ge\sqrt{Q(x)Q(z)}.
+\end{equation}
+
+对于非孤立顶点，可先删去 \(H\) 的全零行和对应列。配分函数中所有使用这些颜色的项都为零。对于 \(B_d\)，可等价地在 \(\|y\|_{q_d}\le1\) 上取最大值，从而将全零行对应坐标置零。删去全零行后，正的非对角元所定义的图连通。否则至少有两个非零对角块，每块在相应的全 \(1\) 向量上的二次型为正，产生两个独立的正方向。单个非零颜色同样允许。以下在每个有边的原始分量上使用这个删减后的颜色集。
+
+令
+\[
+ \mathcal A=\{a\in\R_{>0}^m:\ Q(z)\le(a^Tz)^2\text{ 对所有 }z\ge0\}.
+\]
+对每个 \(d\ge 1\)，我们有
+\begin{equation}\label{eq:dual}
+ A_d(H;\ell)=\min_{a\in\mathcal A}\sum_i\ell_i a_i^d .
+\end{equation}
+为证下界方向，由定义和 Hölder 不等式，对任意 \(a\in\mathcal A\) 和可行 \(y\)，有
+\(\sqrt{Q(x)}\le a^Tx\le(\sum_i\ell_i a_i^d)^{1/d}\)。
+在 \(B=B_d(H;\ell)\) 的定义中取一个最大点 \(y\)。当 \(d=1\)，可取 \(y=\one\)，因而 \(x=\ell\)。当 \(d\ge 2\)，最大点逐项为正。如果其支撑是真子集，则连通性保证存在支撑外的坐标 \(i\)，使 \((Hx)_i>0\)。将 \(y_i\) 从零增为 \(t>0\) 并归一化，二次型有正的一阶增量，归一化仅使其变化 \(O(t^{q_d})\)，与最大性矛盾。由拉格朗日乘子法，
+\[
+ \ell_i^{1/d}(Hx)_i=B\,y_i^{q_d-1}.
+\]
+取 \(a=Hx/\sqrt{B}\)。每一坐标均为正，且由 \eqref{eq:psd} 知 \(a\in\mathcal A\)。由于 \(d(q_d-1)=q_d\)，得 \(\sum_i\ell_i a_i^d=B^{d/2}\)。当 \(d=1\) 时，同一结论直接来自 \(x=\ell\)。这就证明了 \eqref{eq:dual}。
+
+\begin{lemma}\label{lem:log-convex}
+若 \(a,b\in\mathcal A\) 且 \(0\le t\le1\)，则逐坐标定义的 \(c_i=a_i^{1-t}b_i^t\) 也属于 \(\mathcal A\)。
+\end{lemma}
+\begin{proof}
+作代换 \(w_i=a_i z_i\)，可将 \(a\in\mathcal A\) 写成
+\[
+ \sum_{i,j}\frac{H_{ij}w_iw_j}{a_i a_j}\le \Bigl(\sum_iw_i\Bigr)^2
+ \quad\text{对每个 }w\ge0.
+\]
+对 \(0<t<1\)，关于 \(c\) 的左侧每一项是关于 \(a,b\) 的对应两项的加权几何平均。对 \((i,j)\) 求和并应用 Hölder 不等式，得到同一上界。两端点 \(t=0,1\) 直接成立。
+\end{proof}
+
+\section{删叶证明森林下界}
+
+孤立顶点的贡献是其权重之和。考虑有边的分量并使用删减后的颜色集，随后所有删叶步骤都固定这个颜色集。设 \(u\) 是叶，唯一邻点 \(v\) 的度为 \(d\)，记 \(x=\lambda^u,\ell=\lambda^v\)。先对 \(u\) 的颜色求和，得到 \(Z_F\) 等于 \(F-u\) 上的配分函数，其中 \(v\) 的权重替换成 \(\ell'=\ell\odot(Hx)\)。设 \(s=\sqrt{Q(x)}=A_1(H;x)\)，\(b=Hx/s\in\mathcal A\)。我们只需证明
+\begin{equation}\label{eq:leaf}
+ A_{d-1}(H;\ell')\ge s A_d(H;\ell).
+\end{equation}
+若 \(d=1\)，左端为 \(s\sum_i\ell_i b_i\)，由 \eqref{eq:dual} 即得结论。若 \(d\ge2\)，对任意 \(a\in\mathcal A\)，由引理 \ref{lem:log-convex}，\(c_i=a_i^{(d-1)/d}b_i^{1/d}\) 属于 \(\mathcal A\)。于是
+\[
+ \sum_i\ell'_i a_i^{d-1}=s\sum_i\ell_i c_i^d\ \ge\ s A_d(H;\ell).
+\]
+对 \(a\) 取最小值，得 \eqref{eq:leaf}。由归纳假设应用于 \(F-u\)，再用 \eqref{eq:leaf}，即得 \eqref{eq:chain} 的第一个不等式。原本孤立的顶点使用全部颜色，因此结果适用于原矩阵。
+
+\section{团上界与严格性}
+
+\begin{lemma}\label{lem:clique}
+设 \(M\) 是对称逐项非负的矩阵，\(J\) 为全 \(1\) 矩阵，且 \(D=J-M\succeq0\)。对 \(k\ge2\) 和 \(w\ge0\)，有 \(C_k(M;w)\le(\sum_i w_i)^k\)。若 \(k\ge3\) 且 \(w\) 逐项为正，则取等恰好在 \(M=J\) 时成立。
+\end{lemma}
+\begin{proof}
+由齐次性，只需在 \(\sum_i w_i=1\) 的单纯形上考虑。写 \(P_k(w)=C_k(M;w)\)。当 \(k=2\) 时，
+\(P_2(w)=1-w^TDw\le1\)，且等号推出 \(Dw=0\)。
+
+假设 \(P_{k-1}\) 的上界已证。取 \(P_k\) 在单纯形上的一个最大点 \(w\)。对 \(w_i>0\) 设 \(w^{(i)}_j=w_j M_{ij}\)。在支撑内转移质量的一阶导数为零，因此支撑内所有 \(\partial_iP_k(w)\) 相同。由 \(\partial_iP_k=kP_{k-1}(w^{(i)})\) 和 Euler 齐次公式，得
+\[
+ P_k(w)=P_{k-1}(w^{(i)})\le ((Mw)_i)^{k-1}\qquad (w_i>0).
+\]
+因为 \(\sum_i w_i(Mw)_i\le1\)，其中至少有一个 \((Mw)_i\le1\)，于是 \(P_k(w)\le1\)。如果 \(P_k(w)=1\)，这个 \(w\) 本身是最大点，上式和加权平均迫使支撑内的 \((Mw)_i\) 全为 \(1\)。特别地 \(w^TDw=0\)，故 \(Dw=0\)。这建立了每个 \(k\ge2\) 的等号都推出 \(Dw=0\)。
+
+若进一步 \(k\ge3\) 且 \(w>0\)，每个 \(w^{(i)}\) 都满足 \(P_{k-1}(w^{(i)})=1\) 且坐标和为 \(1\)，故 \(Dw^{(i)}=0\)。写为矩阵式即 \(D\diag(w)M=0\)。利用 \(M=J-D\) 和 \(Dw=0\)，得到 \(D\diag(w)D=0\)。由于 \(\diag(w)\) 正定，故 \(D=0\)。当 \(M=J\) 时取等直接成立。
+\end{proof}
+
+对给定 \(\ell,d\ge1\)，取证明 \eqref{eq:dual} 所构造的正向量 \(a\)，令 \(M_{ij}=H_{ij}/(a_ia_j)\)、\(w_i=\ell_i a_i^d\)。由 \eqref{eq:psd}，\(J-M\) 半正定。\(K_{d+1}\) 的每个顶点在边的乘积里贡献 \(d\) 个 \(a_i\) 因子，故
+\begin{equation}\label{eq:clique-bound}
+ C_{d+1}(H;\ell)=C_{d+1}(M;w)
+ \le \Bigl(\sum_i w_i\Bigr)^{d+1}=A_d(H;\ell)^{d+1}.
+\end{equation}
+当 \(d\ge2\) 且 \(\rank H\ge2\) 时，\(M=J\) 会推出 \(H=aa^T\)，所以 \eqref{eq:clique-bound} 严格。对 \(d=1\)，有 \(C_2=B_1\)。对 \(d=0\)，有 \(C_1=A_0\)。这证明了 \eqref{eq:chain} 的第二个不等式。其非严格形式也可从 \cite[式 (5.10)]{lee-clique} 的归一化团配分函数单调性得到。引理 \ref{lem:clique} 直接给出此处需要的严格性。
+
+\section{等号与例子}
+
+若 \(\rank H=1\)，写 \(H=aa^T\) 且 \(a\ge0\)。边权分摊到端点后，森林配分函数与团下界都等于 \(\prod_v\sum_i\lambda^v_i a_i^{d_v}\)，其中度 \(0\) 的因子取 \(\sum_i\lambda^v_i\)。
+
+若 \(\rank H\ge2\) 且某个顶点度数至少为 \(2\)，式 \eqref{eq:clique-bound} 在该顶点严格。所有 \(A_{d_v}\) 为正，各个团因子非负且由其对应的 \(A_{d_v}\) 控制，故 \eqref{eq:chain} 首尾严格。
+
+其余情形下，孤立顶点自动取等。对一个单边分量，设 \(x=\lambda^u,z=\lambda^v\)。其等号等价于 \eqref{eq:rcs} 取等。令 \(R=(Hx)(Hx)^T/Q(x)-H\)。由 \(R\succeq0\)，\(z^TRz=0\) 等价于 \(Rz=0\)，即
+\(Hz=(x^THz/Q(x)) Hx\)。比例系数为正，故所有分量合起来给出定理中的条件。如果 \(H\) 可逆，这等价于单边两端权重成正比例。
+
+例如，\(H=\begin{psmallmatrix}1&1&2\\1&1&2\\2&2&1\end{psmallmatrix}\) 的秩为 \(2\)，恰有一个正特征值。单边两端分别取 \((1,3,2)^T\) 和 \((2,2,2)^T\)。两向量经 \(H\) 作用后都为 \((8,8,10)^T\)，故取等。另取三顶点路径，设 \(H=\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}\)，两端权重为 \((1,2)\)，中点为 \((1,1)\)。式 \eqref{eq:chain} 的三个量依次为 \(41>39>13\sqrt[3]{26}\)。
+
+允许颜色权重取零时，式 \eqref{eq:chain} 的两个不等式仍由连续性成立。各 \(B_d\) 的最大值在固定紧集上取得，目标函数随权重变化一致收敛。定理的等号分类使用逐项正权重的假设。若 \(H\) 是全零矩阵，原团极小不等式恒取等。
+
+\begin{thebibliography}{9}
+\bibitem{lee-clique}
+Joonkyung Lee and Jaehyeon Seo.
+\textit{Antiferromagnetic models are clique-minimizing}.
+\href{https://arxiv.org/abs/2608.17920}{arXiv:2608.17920v1}, 2026.
+
+\bibitem{lee-indep}
+Joonkyung Lee and Jaehyeon Seo.
+\textit{Lower bounds for multivariate independence polynomials and their generalisations}.
+\href{https://arxiv.org/abs/2602.02450}{arXiv:2602.02450v2}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+import ForestCliqueEquality
+
+#print axioms ForestCliqueEquality.gram_eq_iff
+#print axioms ForestCliqueEquality.admissible_geom
+#print axioms ForestCliqueEquality.leaf_objective_ge
+#print axioms ForestCliqueEquality.forest_dual_bound
+#print axioms ForestCliqueEquality.forest_primal_bound
+#print axioms ForestCliqueEquality.single_edge_eq_iff
+#print axioms ForestCliqueEquality.singular_example_images
+#print axioms ForestCliqueEquality.samplePath_partition
